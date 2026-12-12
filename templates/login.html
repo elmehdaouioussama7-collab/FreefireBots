@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POLARxX GLORY — Sign In</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+:root{
+  --bg:#07111a;
+  --card:#0c1926;
+  --line:rgba(125,211,252,.22);
+  --sky:#7dd3fc;
+  --sky2:#38bdf8;
+  --sky3:#0284c7;
+  --text:#f0f9ff;
+  --dim:#94b8cf;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,sans-serif}
+html,body{min-height:100%;background:var(--bg);color:var(--text)}
+body{
+  background:
+    radial-gradient(ellipse 80% 60% at 18% 8%,rgba(56,189,248,.18),transparent 52%),
+    radial-gradient(ellipse 70% 55% at 85% 92%,rgba(125,211,252,.12),transparent 55%),
+    linear-gradient(150deg,#060e16,#0b1824 55%,#060e16);
+  min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.card{
+  width:100%;max-width:420px;padding:36px 30px;border-radius:22px;
+  background:linear-gradient(150deg,rgba(15,32,48,.92),rgba(8,17,27,.96));
+  border:1px solid var(--line);
+  box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 36px rgba(56,189,248,.08),inset 0 1px rgba(224,242,254,.12);
+  backdrop-filter:blur(18px);
+  animation:loginIn .5s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes loginIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.logo-row{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.logo-box{
+  width:52px;height:52px;border-radius:14px;overflow:hidden;flex-shrink:0;
+  background:linear-gradient(135deg,var(--sky),var(--sky3));
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;color:#04131e;
+  border:1px solid rgba(186,230,253,.45);
+  box-shadow:0 0 26px rgba(56,189,248,.28);
+}
+.logo-box img{width:100%;height:100%;object-fit:cover;display:block}
+.brand-name{font-family:Orbitron,sans-serif;font-size:19px;font-weight:900;letter-spacing:1.6px;color:#fff}
+.brand-name span{color:var(--sky)}
+.brand-sub{color:var(--dim);font-size:10px;letter-spacing:1.8px;text-transform:uppercase;font-weight:700;margin-top:3px}
+.notice-pill{
+  padding:10px 12px;border-radius:11px;margin-bottom:16px;
+  background:rgba(56,189,248,.09);border:1px solid rgba(125,211,252,.22);
+  color:#bae6fd;font-size:11.5px;line-height:1.45;display:flex;align-items:center;gap:8px;
+}
+.notice-pill i{color:var(--sky)}
+.field{position:relative;margin-bottom:12px}
+.field i{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#7dd3fc;opacity:.75;font-size:14px}
+.field input{
+  width:100%;padding:14px 16px 14px 42px;border-radius:11px;
+  border:1px solid rgba(125,211,252,.22);background:rgba(5,12,20,.8);
+  color:#fff;font-size:14px;outline:none;transition:.2s;
+}
+.field input::placeholder{color:#6b8fa8}
+.field input:focus{border-color:var(--sky2);box-shadow:0 0 0 3px rgba(56,189,248,.16)}
+.btn{
+  width:100%;margin-top:8px;padding:15px;border:0;border-radius:11px;cursor:pointer;
+  font-size:13px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;
+  color:#04131e;background:linear-gradient(110deg,var(--sky),var(--sky2));
+  box-shadow:0 10px 28px rgba(56,189,248,.25);transition:.2s;
+}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 14px 36px rgba(56,189,248,.38)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.err{min-height:18px;text-align:center;margin-top:10px;color:#fda4af;font-size:12px;font-weight:700}
+.foot{margin-top:22px;padding-top:16px;border-top:1px solid rgba(125,211,252,.14);text-align:center;color:var(--dim);font-size:10px;letter-spacing:1.8px;text-transform:uppercase;font-weight:600}
+@media(max-width:480px){.card{padding:28px 20px;border-radius:18px}.field input{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo-row">
+    <div class="logo-box"><img src="../assets/guild-emblem.png" alt="" onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\'fa-solid fa-bolt\'></i>'"></div>
+    <div>
+      <div class="brand-name">POLAR<span>xX</span> GLORY</div>
+      <div class="brand-sub">Bot Control Panel</div>
+    </div>
+  </div>
+
+  <div class="notice-pill">
+    <i class="fa-solid fa-shield-halved"></i>
+    <span>Accounts are created exclusively by the administrator from the Admin Panel.</span>
+  </div>
+
+  <form onsubmit="submitForm(event)">
+    <div class="field">
+      <i class="fa-solid fa-user"></i>
+      <input id="username" type="text" placeholder="Username" autocomplete="username" required>
+    </div>
+    <div class="field">
+      <i class="fa-solid fa-lock"></i>
+      <input id="password" type="password" placeholder="Password" autocomplete="current-password" required>
+    </div>
+    <div id="err" class="err" role="alert" aria-live="polite"></div>
+    <button class="btn" type="submit" id="submit-btn">
+      <i class="fa-solid fa-right-to-bracket"></i> Sign In
+    </button>
+  </form>
+
+  <div class="foot">POLARxX BR RANK GLORY SYSTEM</div>
+</div>
+
+<script>
+async function submitForm(e){
+  e.preventDefault();
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value;
+  const err = document.getElementById("err");
+  const btn = document.getElementById("submit-btn");
+  err.innerText = "";
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Signing In...';
+
+  try{
+    const r = await fetch("/api/auth/login", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({username, password})
+    });
+    const d = await r.json();
+    if(d.ok){
+      location.href = "/dashboard";
+      return;
+    }
+    err.innerText = d.error || "Invalid credentials";
+  }catch(ex){
+    err.innerText = "Network error";
+  }finally{
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Sign In';
+  }
+}
+</script>
+</body>
+</html>
